@@ -10,22 +10,30 @@ services:
   
   ollama:
     image: ollama/ollama:0.40.16
+    container_name: ollama
     ports:
       - "11434:11434"
+    entrypoint: [ "/entrypoint.sh" ]
+    environment:
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:8b}
     volumes:
-      - ollama-data:/root/.ollama
+      - ollama_data:/root/.ollama
+      - ./ollama-entrypoint.sh:/entrypoint.sh:ro
 
   jam-automation:
     image: sivaprasadreddy/jam-automation
     container_name: jam-automation
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/postgres
-      SPRING_DATASOURCE_USERNAME: postgres
-      SPRING_DATASOURCE_PASSWORD: postgres
-      SPRING_AI_MODEL_CHAT: ${SPRING_AI_MODEL_CHAT:-ollama}
+      DB_URL: jdbc:postgresql://postgres:5432/postgres
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      SPRING_AI_MODEL_CHAT: ollama
       SPRING_AI_OLLAMA_BASE_URL: http://ollama:11434
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-your-openai-api-key}
+      OLLAMA_CHAT_MODEL: ${OLLAMA_CHAT_MODEL:-qwen3:8b}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      BOOTUI_ENABLED: on
+      BOOTUI_MCP_ENABLED: on
     ports:
       - "8080:8080"
     depends_on:
@@ -34,4 +42,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  ollama-data:
+  ollama_data:
