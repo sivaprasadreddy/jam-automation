@@ -11,13 +11,9 @@
 
 <div layout:fragment="content">
     <div class="flex min-h-[calc(100dvh-8rem)] items-center justify-center py-6">
-        <div class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
-            <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-sky-900 px-8 py-8 text-center text-white">
-                <span class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-2xl ring-1 ring-white/20">
-                    <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                </span>
-                <h1 class="mt-4 text-2xl font-bold">Welcome back</h1>
-                <p class="mt-1 text-sm text-slate-300">Sign in to your account.</p>
+        <div class="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white">
+            <div class="px-6 pt-8 sm:px-8">
+                <h1 class="text-center text-2xl font-semibold text-gray-800">Sign in to JAM Automation</h1>
             </div>
             <div class="p-6 sm:p-8">
                 <div th:if="${param.error}">
@@ -36,19 +32,19 @@
                 </div>
                 <form id="loginForm" method="post" th:action="@{/login}" class="space-y-5">
                     <div>
-                        <label for="username" class="mb-2 block text-sm font-semibold text-slate-700">Email <span class="text-rose-600">*</span></label>
+                        <label for="username" class="mb-1.5 block text-sm font-medium text-gray-700">Email <span class="text-red-500">*</span></label>
                         <input type="email" id="username" name="username" required autocomplete="email"
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                               class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10"
                                placeholder="you@example.com" />
                     </div>
 
                     <div>
-                        <label for="password" class="mb-2 block text-sm font-semibold text-slate-700">Password <span class="text-rose-600">*</span></label>
+                        <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700">Password <span class="text-red-500">*</span></label>
                         <input type="password" id="password" name="password" required autocomplete="current-password"
-                               class="w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20"
+                               class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10"
                                placeholder="Enter your password" />
                     </div>
-                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2">
+                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/20">
                         <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Sign in
                     </button>
                 </form>
