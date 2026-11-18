@@ -21,7 +21,7 @@ class HomeController {
 
     @GetMapping("/home")
     String home(Model model) {
-        model.addAttribute("activeMenu", "dashboard");
+        model.addAttribute("activeMenu", "home");
         return "home";
     }
 }

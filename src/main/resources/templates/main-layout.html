@@ -23,8 +23,8 @@
     </div>
     <p class="sidebar-caption">MENU</p>
     <nav aria-label="Dashboard navigation" class="dashboard-nav">
-        <a th:href="@{/home}" th:classappend="${activeMenu == 'dashboard'} ? 'active'"
-           th:attr="aria-current=${activeMenu == 'dashboard' ? 'page' : null}"><i class="fa-solid fa-house" aria-hidden="true"></i> Dashboard</a>
+        <a th:href="@{/home}" th:classappend="${activeMenu == 'home'} ? 'active'"
+           th:attr="aria-current=${activeMenu == 'home' ? 'page' : null}"><i class="fa-solid fa-house" aria-hidden="true"></i> Home</a>
     </nav>
 </aside>
 <div class="dashboard-workspace">
@@ -45,7 +45,7 @@
             </button>
             <div class="user-dropdown" id="user-dropdown" hidden>
                 <span class="user-dropdown-name" sec:authentication="principal.name">User</span>
-                <a th:href="@{/home}" class="user-dropdown-item"><i class="fa-regular fa-circle-user" aria-hidden="true"></i> Dashboard</a>
+                <a th:href="@{/home}" class="user-dropdown-item"><i class="fa-regular fa-circle-user" aria-hidden="true"></i> Home</a>
                 <form method="post" th:action="@{/logout}">
                     <button type="submit" class="user-dropdown-item logout-button"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Sign out</button>
                 </form>
