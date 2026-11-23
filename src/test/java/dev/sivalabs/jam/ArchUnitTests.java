@@ -1,11 +1,16 @@
 package dev.sivalabs.jam;
 
-import static com.tngtech.archunit.core.domain.JavaModifier.*;
+import static com.tngtech.archunit.core.domain.JavaModifier.FINAL;
+import static com.tngtech.archunit.core.domain.JavaModifier.PRIVATE;
+import static com.tngtech.archunit.core.domain.JavaModifier.STATIC;
 
-import com.enofex.taikai.ClassCriteria;
 import com.enofex.taikai.Taikai;
+import com.enofex.taikai.core.ClassCriteria;
 import com.enofex.taikai.java.ImportsConfigurer;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -31,6 +36,14 @@ class ArchUnitTests {
                         junit -> junit.classesShouldBePackagePrivate(ClassCriteria.simpleNameMatching(".*Test(s)"))
                                 .classesShouldNotBeAnnotatedWithDisabled()
                                 .methodsShouldNotBeAnnotatedWithDisabled()))
+                .jpa(jpa -> jpa.entities(entities -> entities.shouldBePackagePrivate()
+                        .idsShouldNotBeOfType(ClassCriteria.type(UUID.class))
+                        .shouldHaveFieldAnnotatedWithVersion()
+                        .fieldsShouldNotBeOfType(ClassCriteria.type(Date.class)
+                                .or(ClassCriteria.assignableTo(Date.class))
+                                .or(ClassCriteria.type(Calendar.class))
+                                .or(ClassCriteria.assignableTo(Calendar.class)))
+                        .namesShouldMatch(".+Entity")))
                 .spring(spring -> spring.noAutowiredFields()
                         .noSelfInvocationOfProxiedMethods()
                         .boot(boot -> boot.applicationClassShouldResideInPackage(BASE_PACKAGE))
