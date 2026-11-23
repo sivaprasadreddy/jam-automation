@@ -51,6 +51,8 @@ $ mise run restart
 
 ## JAM Workflow
 
+Open the [interactive workflow guide](docs/workflow.html) from your local checkout in a browser to explore each step or play the walkthrough.
+
 ### Discovery
 ![JAM Discovery](docs/assets/Discovery.png)
 

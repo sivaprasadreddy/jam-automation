@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the planned Java Annotated Monthly workflow from discovery through curation to publication.">
+  <title>JAM Automation · Workflow</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f6f7fb;
+      --paper: #fff;
+      --ink: #171a2d;
+      --muted: #555d72;
+      --line: #e0e3ed;
+      --violet: #5342c5;
+      --display: "Inter", system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 var(--display); color: var(--ink); background: var(--page); }
+    button { font: inherit; color: inherit; }
+    button:not(:disabled) { cursor: pointer; }
+    a { color: inherit; text-underline-offset: .25em; }
+    :focus-visible { outline: 3px solid #8c72ff; outline-offset: 4px; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    [hidden] { display: none !important; }
+
+    .wrap { width: min(1320px, calc(100% - 80px)); margin-inline: auto; }
+    .masthead { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .masthead .wrap { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 760; letter-spacing: -.02em; }
+    .brand-mark {
+      display: grid;
+      grid-template-columns: repeat(2, 6px);
+      grid-template-rows: repeat(2, 6px);
+      align-content: center;
+      justify-content: center;
+      gap: 3px;
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 9px;
+      background: var(--violet);
+    }
+    .brand-mark i { border-radius: 2px; background: #fff; }
+    .brand-mark i:last-child { background: #bfb7ff; transform: translate(2px, 2px); }
+    .masthead a, .foot a { font-size: .875rem; font-weight: 650; }
+
+    .intro { padding-block: 58px 34px; }
+    .eyebrow, .phase-no, .detail-caption, dt {
+      font: 650 .71rem/1.4 var(--mono);
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .eyebrow { color: var(--violet); }
+    h1 { font-size: clamp(2.65rem, 5.3vw, 4.7rem); line-height: 1.04; letter-spacing: -.058em; margin: 12px 0 15px; }
+    .intro p:last-child { max-width: 63ch; color: var(--muted); font-size: 1.07rem; }
+
+    .workspace { display: grid; grid-template-columns: minmax(0, 1fr) 325px; gap: 16px; align-items: stretch; }
+    .map {
+      min-width: 0;
+      padding: 23px 21px 22px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: radial-gradient(#dfe1ec 0.8px, transparent 0.8px) 1px 1px / 15px 15px, #fcfcfe;
+    }
+    .map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 23px; }
+    .map-toolbar h2 { font-size: 1.12rem; letter-spacing: -.025em; }
+    .map-toolbar p { color: var(--muted); font-size: .87rem; margin-top: 2px; }
+    .playback-controls, .speed-control { display: flex; align-items: center; gap: 8px; }
+    .playback-controls { flex-wrap: wrap; }
+    .speed-control { font-size: .83rem; font-weight: 650; }
+    .speed-control select {
+      min-height: 42px;
+      padding: 6px 8px;
+      border: 1px solid #bdc2d4;
+      border-radius: 9px;
+      color: inherit;
+      background: var(--paper);
+      font: inherit;
+    }
+    .play {
+      align-items: center;
+      display: inline-flex;
+      justify-content: center;
+      gap: 9px;
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 8px 13px;
+      font-size: .83rem;
+      font-weight: 720;
+      border: 1px solid var(--violet);
+      border-radius: 9px;
+      background: var(--violet);
+      color: #fff;
+    }
+    .play:hover { background: #4031aa; }
+    .play-icon { width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    .play.is-playing .play-icon { background: none; clip-path: none; border-inline: 3px solid currentColor; }
+
+    .phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; }
+    .discovery { --accent: #513ac4; --wash: #ede9ff; --edge: #ded7fc; --panel: #f7f4ff; --bright: #c7baff; }
+    .curation { --accent: #09694e; --wash: #dcf4e8; --edge: #cce9de; --panel: #eff9f4; --bright: #8ee5c1; }
+    .publishing { --accent: #97501a; --wash: #ffedd9; --edge: #f3dfc7; --panel: #fff8ee; --bright: #ffd09d; }
+    .phase {
+      position: relative;
+      padding: 13px 12px 12px;
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      background: var(--panel);
+    }
+    .phase-head { min-height: 73px; padding-inline: 3px; }
+    .phase-no { color: var(--accent); font-size: .65rem; }
+    .phase h3 { font-size: 1.27rem; letter-spacing: -.035em; line-height: 1.2; margin: 3px 0; }
+    .phase-head p:last-child { font-size: .78rem; color: var(--muted); }
+    .steps { list-style: none; margin: 0; padding: 0; }
+    .step {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr) 8px;
+      gap: 9px;
+      align-items: center;
+      width: 100%;
+      min-height: 68px;
+      padding: 6px 10px;
+      text-align: left;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      background: #fff;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+    .step:hover { border-color: var(--accent); background: var(--panel); }
+    .step[aria-current="step"] {
+      border-color: var(--accent);
+      background: var(--wash);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+    .step-title { display: block; font-size: .83rem; font-weight: 750; line-height: 1.25; }
+    .step-kind { display: block; color: var(--muted); font-size: .69rem; line-height: 1.2; margin-top: 2px; overflow-wrap: anywhere; }
+    .chevron { justify-self: end; width: 6px; height: 6px; border: solid var(--accent); border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+    .glyph {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: var(--wash);
+      color: var(--accent);
+      font: 750 1rem/1 var(--display);
+    }
+    .step[aria-current="step"] .glyph { background: var(--accent); color: #fff; }
+    .glyph.ai { font: 750 .69rem/1 var(--mono); }
+    .glyph.store::before {
+      content: "";
+      width: 13px;
+      height: 13px;
+      background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+      border: 1.5px solid;
+      border-radius: 50% / 22%;
+    }
+    .glyph.paper::before {
+      content: "";
+      width: 12px;
+      height: 14px;
+      border: 1.5px solid;
+      border-radius: 2px;
+      background: linear-gradient(currentColor, currentColor) center 4px / 5px 1px no-repeat,
+                  linear-gradient(currentColor, currentColor) center 7px / 5px 1px no-repeat;
+    }
+
+    .flow { display: block; position: relative; z-index: 1; color: var(--accent); }
+    .flow::before, .flow::after { content: ""; position: absolute; }
+    .flow::before { background: currentColor; opacity: .38; }
+    .flow::after { width: 5px; height: 5px; border: solid currentColor; border-width: 0 1px 1px 0; }
+    .flow i { display: none; position: absolute; background: currentColor; border-radius: 50%; width: 6px; height: 6px; }
+    .flow-down { width: 12px; height: 16px; margin-inline: auto; }
+    .flow-down::before { left: 5px; top: 0; width: 1px; height: 13px; }
+    .flow-down::after { left: 3px; bottom: 3px; transform: rotate(45deg); }
+    .flow-across { position: absolute; top: 41px; left: calc(100% + 4px); width: 19px; height: 12px; }
+    .flow-across::before { top: 5px; left: 0; height: 1px; width: 16px; }
+    .flow-across::after { top: 3px; right: 2px; transform: rotate(-45deg); }
+    .flow.is-moving i { display: block; }
+    .flow-down i { top: -3px; left: 2.5px; --travel: translateY(15px); }
+    .flow-across i { top: 2.5px; left: -3px; --travel: translateX(18px); }
+
+    .details {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 470px;
+      padding: 23px;
+      border-radius: 20px;
+      color: #f6f6ff;
+      background: #191a2e;
+    }
+    .detail-top, .detail-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .detail-caption { color: #c5c6d9; }
+    .counter { color: #d9daed; font: .73rem var(--mono); white-space: nowrap; }
+    .progress { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; margin: 13px 0 23px; }
+    .progress span { height: 3px; border-radius: 2px; background: #3d3e55; }
+    .progress span.past { background: #77718e; }
+    .progress span.current { background: var(--bright); }
+    .progress.is-playing span.current { background: #77718e; overflow: hidden; }
+    .progress i { display: none; }
+    .progress.is-playing span.current i {
+      display: block;
+      height: 100%;
+      background: var(--bright);
+      transform-origin: left;
+    }
+    .detail-phase { color: var(--bright); font: 650 .73rem var(--mono); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+    .details h2 { font-size: 1.7rem; line-height: 1.15; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .detail-description { margin: 12px 0 16px; font-size: .89rem; color: #e0e0ee; }
+    .data {
+      display: grid;
+      gap: 9px;
+      padding: 13px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #41425a;
+      border-radius: 10px;
+      background: #25263d;
+    }
+    .data div { display: grid; grid-template-columns: 57px minmax(0, 1fr); align-items: baseline; gap: 5px; }
+    dt { color: #bfc1d5; font-size: .62rem; }
+    dd { font-size: .78rem; overflow-wrap: anywhere; }
+    dd code { font: .75rem var(--mono); }
+    .detail-nav { margin-top: auto; padding-top: 14px; border-top: 1px solid #41425a; }
+    .detail-nav button {
+      min-height: 37px;
+      padding: 6px 11px;
+      border: 1px solid #55566c;
+      border-radius: 7px;
+      background: transparent;
+      color: #f6f6ff;
+      font-size: .8rem;
+      font-weight: 650;
+    }
+    .detail-nav button:hover:not(:disabled) { background: #383951; }
+    .detail-nav button:disabled { color: #a5a6ba; border-color: #41425a; }
+    .details .speed-control select { background: #25263d; color-scheme: dark; }
+    .mobile-toggle { display: none; }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 9px 24px;
+      color: var(--muted);
+      font-size: .82rem;
+      padding-block: 20px 32px;
+    }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    @media (max-width: 1140px) {
+      .wrap { width: calc(100% - 48px); }
+      .workspace { grid-template-columns: minmax(0, 1fr) 285px; }
+      .map { padding-inline: 15px; }
+      .phase { padding-inline: 8px; }
+      .phases { gap: 19px; }
+      .flow-across { width: 14px; left: calc(100% + 3px); }
+      .flow-across::before { width: 11px; }
+      .step { grid-template-columns: 26px minmax(0, 1fr) 6px; padding-inline: 7px; gap: 6px; }
+      .glyph { width: 26px; height: 26px; }
+      .details { padding: 20px; }
+    }
+    @media (max-width: 960px) {
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .details { min-height: 0; scroll-margin-top: 12px; }
+      .mobile-toggle { display: inline-flex; }
+      .detail-nav { justify-content: flex-start; flex-wrap: wrap; }
+      #back-to-map { margin-left: auto; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: calc(100% - 32px); }
+      .intro { padding-block: 33px 25px; }
+      .map { padding: 15px; }
+      .map-toolbar { flex-wrap: wrap; margin-bottom: 16px; }
+      .phases { grid-template-columns: minmax(0, 1fr); gap: 23px; }
+      .phase { padding: 10px; }
+      .phase-head { min-height: 65px; }
+      .step { min-height: 53px; grid-template-columns: 30px minmax(0, 1fr) 8px; gap: 10px; padding-inline: 10px; }
+      .glyph { width: 30px; height: 30px; }
+      .flow-across { top: calc(100% + 2px); left: calc(50% - 6px); width: 12px; height: 19px; }
+      .flow-across::before { left: 5px; top: 0; width: 1px; height: 16px; }
+      .flow-across::after { left: 3px; top: auto; bottom: 3px; transform: rotate(45deg); }
+      .flow-across i { top: -3px; left: 2.5px; --travel: translateY(15px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .step { transition: none; transform: none !important; opacity: 1 !important; }
+      .flow.is-moving i { display: none; }
+      .progress.is-playing span.current i { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        JAM Automation
+      </div>
+      <a href="../README.md">Project README <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Java Annotated Monthly</p>
+      <h1>From discovery to publication</h1>
+      <p>Explore the planned workflow for finding Java and JVM resources, evaluating them with AI, and assembling the monthly newsletter.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="map" aria-labelledby="map-title">
+        <div class="map-toolbar">
+          <div>
+            <h2 id="map-title">Workflow map</h2>
+            <p>Select a step to see what goes in and what comes out.</p>
+          </div>
+          <div id="playback-controls" class="playback-controls" hidden>
+            <button id="play" class="play" type="button">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span id="play-label">Play walkthrough</span>
+            </button>
+            <label class="speed-control">Speed
+              <select id="speed">
+                <option value="0.5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="1.5">1.5×</option>
+                <option value="2">2×</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="phases" class="phases"></div>
+        <noscript><p>Enable JavaScript to explore the interactive map, or read the <a href="../README.md#jam-workflow">workflow in the README</a>.</p></noscript>
+      </section>
+
+      <section id="details" class="details discovery" aria-labelledby="detail-title" tabindex="-1" hidden>
+        <div class="detail-top">
+          <span class="detail-caption">Step details</span>
+          <span id="counter" class="counter"></span>
+        </div>
+        <div id="progress" class="progress" aria-hidden="true"></div>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="detail-phase" class="detail-phase"></p>
+          <h2 id="detail-title"></h2>
+          <p id="detail-description" class="detail-description"></p>
+          <dl class="data">
+            <div><dt>Input</dt><dd id="detail-input"></dd></div>
+            <div><dt>Output</dt><dd id="detail-output"></dd></div>
+          </dl>
+        </div>
+        <div class="detail-nav">
+          <button id="prev" type="button"><span aria-hidden="true">←</span> Previous</button>
+          <button id="next" type="button">Next <span aria-hidden="true">→</span></button>
+          <button id="back-to-map" class="mobile-toggle" type="button">Back to map</button>
+          <button id="pause-mobile" class="mobile-toggle" type="button" hidden>Pause walkthrough</button>
+          <label id="mobile-speed-control" class="speed-control mobile-toggle">Speed</label>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <p>Workflow design based on the repository diagrams.</p>
+      <div class="foot-links">
+        <a href="assets/JAM_automation_workflow.png">Original diagram <span aria-hidden="true">↗</span></a>
+        <a href="PRD.md">Product requirements <span aria-hidden="true">↗</span></a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const phases = [
+      {
+        id: "discovery", title: "Discovery", summary: "Collect and extract",
+        steps: [
+          {
+            title: "Content sources", kind: "Intake", icon: "◎",
+            description: "JAM gathers items from configured sources. The workflow diagrams list the JAM web app, Telegram, Slack, blog and YouTube feeds, and web search.",
+            input: "Posts, submissions, and feed items", output: "Incoming messages"
+          },
+          {
+            title: "Raw messages", kind: "raw_messages", icon: "store",
+            description: "Fetched messages are stored as raw input. The extraction step reads each message to find resources it can pass to curation.",
+            input: "Incoming messages", output: { table: "raw_messages" }
+          },
+          {
+            title: "Extract candidates", kind: "AI analysis", icon: "AI",
+            description: "AI analyzes each raw message and identifies individual resources. A message that mentions several links can produce multiple candidates.",
+            input: { table: "raw_messages" }, output: "One or more resource candidates"
+          },
+          {
+            title: "Candidate queue", kind: "resource_candidates", icon: "store",
+            description: "Extracted candidates are saved for curation. This queue is the handoff between message analysis and scheduled evaluation.",
+            input: "Extracted resource candidates", output: { table: "resource_candidates" }
+          }
+        ]
+      },
+      {
+        id: "curation", title: "Curation", summary: "Validate and evaluate",
+        steps: [
+          {
+            title: "Pick up candidates", kind: "Scheduler", icon: "◷",
+            description: "A scheduler finds pending entries in the candidate queue and passes them to validation and normalization.",
+            input: { table: "resource_candidates" }, output: "Pending candidates for processing"
+          },
+          {
+            title: "Validate & normalize", kind: "Standard format", icon: "≡",
+            description: "JAM validates each picked-up candidate and converts it into a standard resource format for evaluation.",
+            input: "Pending resource candidates", output: "Validated, normalized resources"
+          },
+          {
+            title: "Evaluate resources", kind: "AI assessment", icon: "AI",
+            description: "AI assigns a category and assesses each resource for relevance to Java and JVM readers and for how recently it was published.",
+            input: "Normalized resources", output: "Resources with evaluation results"
+          },
+          {
+            title: "Resource library", kind: "resources", icon: "store",
+            description: "Evaluated resources are stored in the resource library. Editors can select entries from it when assembling an edition.",
+            input: "Evaluated resources", output: { table: "resources" }
+          }
+        ]
+      },
+      {
+        id: "publishing", title: "Publishing", summary: "Assemble and release",
+        steps: [
+          {
+            title: "Create an edition", kind: "Editorial selection", icon: "+",
+            description: "An editor creates a monthly edition and selects resources from the library. The editor can also add resources manually.",
+            input: "Curated resources and manual additions", output: "Draft edition"
+          },
+          {
+            title: "Edit & proofread", kind: "Editorial review", icon: "≡",
+            description: "The editor adjusts the draft where needed and proofreads the newsletter copy before previewing the edition.",
+            input: "Draft edition", output: "Edited edition"
+          },
+          {
+            title: "Preview edition", kind: "Editorial check", icon: "paper",
+            description: "The editor previews the assembled newsletter and can return to the draft for further edits before publication.",
+            input: "Edited edition", output: "Edition reviewed in preview"
+          },
+          {
+            title: "Publish newsletter", kind: "Monthly edition", icon: "↗",
+            description: "Once the editor is satisfied with the preview, they publish the edition as Java Annotated Monthly.",
+            input: "Reviewed edition", output: "Published newsletter"
+          }
+        ]
+      }
+    ];
+
+    const phaseList = document.querySelector("#phases");
+    const details = document.querySelector("#details");
+    const counter = document.querySelector("#counter");
+    const progress = document.querySelector("#progress");
+    const detailPhase = document.querySelector("#detail-phase");
+    const detailTitle = document.querySelector("#detail-title");
+    const detailDescription = document.querySelector("#detail-description");
+    const detailInput = document.querySelector("#detail-input");
+    const detailOutput = document.querySelector("#detail-output");
+    const play = document.querySelector("#play");
+    const playLabel = document.querySelector("#play-label");
+    const previous = document.querySelector("#prev");
+    const next = document.querySelector("#next");
+    const pauseMobile = document.querySelector("#pause-mobile");
+    const speedControl = document.querySelector("#speed");
+    const mobileSpeed = speedControl.cloneNode(true);
+    mobileSpeed.id = "mobile-speed";
+    document.querySelector("#mobile-speed-control").append(mobileSpeed);
+    const narrowLayout = matchMedia("(max-width: 960px)");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+    let current = 0;
+    let playing = false;
+    let playbackRate = Number(speedControl.value);
+    let readingAnimation;
+    let handoffAnimation;
+    let arrivalAnimation;
+    let movingConnector;
+
+    function element(tag, className, content) {
+      const result = document.createElement(tag);
+      if (className) result.className = className;
+      if (content) result.textContent = content;
+      return result;
+    }
+
+    function connector(direction) {
+      const line = element("span", `flow flow-${direction}`);
+      line.setAttribute("aria-hidden", "true");
+      line.append(element("i"));
+      return line;
+    }
+
+    const steps = phases.flatMap((phase, phaseIndex) => {
+      const group = element("section", `phase ${phase.id}`);
+      const heading = element("header", "phase-head");
+      heading.append(
+        element("p", "phase-no", `Phase 0${phaseIndex + 1}`),
+        element("h3", null, phase.title),
+        element("p", null, phase.summary)
+      );
+      const list = element("ol", "steps");
+      group.append(heading, list);
+      const handoff = phaseIndex < phases.length - 1 ? connector("across") : null;
+      if (handoff) group.append(handoff);
+      phaseList.append(group);
+
+      return phase.steps.map((step, index) => {
+        const item = element("li");
+        const button = element("button", "step");
+        button.type = "button";
+        button.setAttribute("aria-controls", "details");
+        const glyph = element("span", `glyph ${step.icon === "AI" ? "ai" : ""}`);
+        if (["store", "paper"].includes(step.icon)) {
+          glyph.classList.add(step.icon);
+        } else {
+          glyph.textContent = step.icon;
+        }
+        glyph.setAttribute("aria-hidden", "true");
+        const label = element("span");
+        label.append(element("span", "step-title", step.title), element("span", "step-kind", step.kind));
+        const chevron = element("span", "chevron");
+        chevron.setAttribute("aria-hidden", "true");
+        button.append(glyph, label, chevron);
+        item.append(button);
+
+        const outgoing = index < phase.steps.length - 1 ? connector("down") : handoff;
+        if (outgoing && outgoing !== handoff) item.append(outgoing);
+        list.append(item);
+
+        const marker = element("span");
+        marker.append(element("i"));
+        progress.append(marker);
+        return { ...step, phase, button, outgoing, marker };
+      });
+    });
+
+    function renderData(target, value) {
+      target.replaceChildren(typeof value === "string" ? value : element("code", null, value.table));
+    }
+
+    function showStep(index) {
+      arrivalAnimation?.cancel();
+      arrivalAnimation = null;
+      steps[current].button.removeAttribute("aria-current");
+      current = index;
+      const step = steps[index];
+      step.button.setAttribute("aria-current", "step");
+      details.className = `details ${step.phase.id}`;
+      counter.textContent = `${index + 1} / ${steps.length}`;
+      detailPhase.textContent = step.phase.title;
+      detailTitle.textContent = step.title;
+      detailDescription.textContent = step.description;
+      renderData(detailInput, step.input);
+      renderData(detailOutput, step.output);
+      steps.forEach(({ marker }, position) => {
+        marker.classList.toggle("past", position < index);
+        marker.classList.toggle("current", position === index);
+      });
+      previous.disabled = index === 0;
+      next.disabled = index === steps.length - 1;
+    }
+
+    function cancelAdvance() {
+      readingAnimation?.cancel();
+      handoffAnimation?.cancel();
+      movingConnector?.classList.remove("is-moving");
+      readingAnimation = handoffAnimation = movingConnector = null;
+    }
+
+    function setPlaying(active) {
+      if (!active) cancelAdvance();
+      playing = active;
+      play.classList.toggle("is-playing", active);
+      progress.classList.toggle("is-playing", active);
+      pauseMobile.hidden = !active;
+      playLabel.textContent = active ? "Pause walkthrough"
+        : current === 0 ? "Play walkthrough"
+        : current === steps.length - 1 ? "Replay walkthrough" : "Resume walkthrough";
+    }
+
+    function animateAtSpeed(target, keyframes, options) {
+      const animation = target.animate(keyframes, options);
+      animation.playbackRate = playbackRate;
+      return animation;
+    }
+
+    function scheduleAdvance() {
+      if (current === steps.length - 1) {
+        setPlaying(false);
+        return;
+      }
+
+      const step = steps[current];
+      const reading = animateAtSpeed(step.marker.firstElementChild,
+        { transform: ["scaleX(.15)", "scaleX(1)"] },
+        { duration: 5500, fill: "forwards" }
+      );
+      readingAnimation = reading;
+      reading.onfinish = () => {
+        if (readingAnimation !== reading) return;
+        if (reducedMotion.matches) {
+          advance();
+          return;
+        }
+
+        movingConnector = step.outgoing;
+        movingConnector.classList.add("is-moving");
+        const handoff = animateAtSpeed(movingConnector.firstElementChild,
+          { transform: ["none", "var(--travel)"] },
+          { duration: 450, easing: "ease-out", fill: "forwards" }
+        );
+        handoffAnimation = handoff;
+        handoff.onfinish = () => {
+          if (handoffAnimation === handoff) advance();
+        };
+      };
+    }
+
+    function advance() {
+      cancelAdvance();
+      showStep(current + 1);
+      if (!reducedMotion.matches) {
+        arrivalAnimation = animateAtSpeed(steps[current].button,
+          { transform: ["translateY(3px)", "translateY(0)"], opacity: [.65, 1] },
+          { duration: 360, easing: "ease-out" }
+        );
+      }
+      scheduleAdvance();
+    }
+
+    function selectStep(index) {
+      showStep(index);
+      setPlaying(false);
+    }
+
+    steps.forEach(({ button }, index) => {
+      button.addEventListener("click", () => {
+        selectStep(index);
+        if (narrowLayout.matches) details.focus();
+      });
+    });
+
+    play.addEventListener("click", () => {
+      if (playing) {
+        setPlaying(false);
+        return;
+      }
+
+      if (current === steps.length - 1) showStep(0);
+      setPlaying(true);
+      scheduleAdvance();
+      if (narrowLayout.matches) details.focus();
+    });
+
+    for (const control of [speedControl, mobileSpeed]) {
+      control.addEventListener("change", () => {
+        speedControl.value = mobileSpeed.value = control.value;
+        playbackRate = Number(control.value);
+        readingAnimation?.updatePlaybackRate(playbackRate);
+        handoffAnimation?.updatePlaybackRate(playbackRate);
+        arrivalAnimation?.updatePlaybackRate(playbackRate);
+      });
+    }
+
+    pauseMobile.addEventListener("click", () => {
+      details.focus({ preventScroll: true });
+      setPlaying(false);
+    });
+    previous.addEventListener("click", () => {
+      selectStep(current - 1);
+      if (previous.disabled) next.focus({ preventScroll: true });
+    });
+    next.addEventListener("click", () => {
+      selectStep(current + 1);
+      if (next.disabled) previous.focus({ preventScroll: true });
+    });
+    document.querySelector("#back-to-map").addEventListener("click", () => steps[current].button.focus());
+
+    showStep(0);
+    details.hidden = false;
+    document.querySelector("#playback-controls").hidden = false;
+  </script>
+</body>
+</html>
