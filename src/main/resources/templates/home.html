@@ -1,16 +1,15 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{main-layout}">
-<head><title>Dashboard</title></head>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Home', ~{::breadcrumb}, ~{::#page-content})}">
 <body>
-<div layout:fragment="content">
-    <p class="eyebrow">YOUR CURATION STARTS HERE</p>
-    <h1>Dashboard</h1>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item>
+        <sl:breadcrumb-page>Home</sl:breadcrumb-page>
+    </sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack">
     <p class="page-description">
-        Welcome back, <span class="font-semibold text-gray-800" sec:authentication="principal.name">User</span>.
+        Welcome back, [[${#slUser.current.name}]].
     </p>
 </div>
 </body>

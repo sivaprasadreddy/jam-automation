@@ -34,6 +34,7 @@ out/
 .vscode/
 
 ### Misc ###
+shadleaf.web-types.json
 .env
 .env.properties
 *.log

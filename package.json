@@ -1,0 +1,5 @@
+{
+  "name": "jam-automation",
+  "private": true,
+  "web-types": "./shadleaf.web-types.json"
+}

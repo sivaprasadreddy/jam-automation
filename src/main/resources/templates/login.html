@@ -1,57 +1,41 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{public-layout}">
-<head>
-    <title>Login</title>
-</head>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Login', ~{::#page-content})}">
 <body>
-
-<div layout:fragment="content">
-    <div class="flex min-h-[calc(100dvh-8rem)] items-center justify-center py-6">
-        <div class="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white">
-            <div class="px-6 pt-8 sm:px-8">
-                <h1 class="text-center text-2xl font-semibold text-gray-800">Sign in to JAM Automation</h1>
-            </div>
-            <div class="p-6 sm:p-8">
-                <div th:if="${param.error}">
-                    <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">
-                        <i class="fa-solid fa-circle-exclamation mr-2" aria-hidden="true"></i>Invalid email or password.
-                    </div>
-                </div>
-                <div th:if="${message}">
-                    <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
-                         role="status" th:text="${message}">Success Message</div>
-                </div>
-                <div th:if="${param.logout}">
-                    <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700" role="status">
-                        <i class="fa-solid fa-circle-check mr-2" aria-hidden="true"></i>You have been logged out.
-                    </div>
-                </div>
-                <form id="loginForm" method="post" th:action="@{/login}" class="space-y-5">
-                    <div>
-                        <label for="username" class="mb-1.5 block text-sm font-medium text-gray-700">Email <span class="text-red-500">*</span></label>
-                        <input type="email" id="username" name="username" required autocomplete="email"
-                               class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10"
-                               placeholder="you@example.com" />
-                    </div>
-
-                    <div>
-                        <label for="password" class="mb-1.5 block text-sm font-medium text-gray-700">Password <span class="text-red-500">*</span></label>
-                        <input type="password" id="password" name="password" required autocomplete="current-password"
-                               class="h-11 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-500/10"
-                               placeholder="Enter your password" />
-                    </div>
-                    <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-500/20">
-                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Sign in
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
+<div id="page-content" class="auth-card">
+    <sl:card>
+        <sl:card-header class="auth-card-header">
+            <sl:card-title level="1">Welcome back</sl:card-title>
+            <sl:card-description>Sign in to your account.</sl:card-description>
+        </sl:card-header>
+        <sl:card-content>
+            <sl:alert th:if="${param.error}" variant="destructive" role="alert" class="flash">
+                <sl:icon name="circle-alert"/>
+                <sl:alert-title>Invalid email or password.</sl:alert-title>
+            </sl:alert>
+            <sl:alert th:if="${successMessage}" role="status" class="flash">
+                <sl:icon name="circle-check"/>
+                <sl:alert-title th:text="${successMessage}">Success</sl:alert-title>
+            </sl:alert>
+            <sl:alert th:if="${param.logout}" role="status" class="flash">
+                <sl:icon name="circle-check"/>
+                <sl:alert-title>You have been logged out.</sl:alert-title>
+            </sl:alert>
+            <form id="loginForm" method="post" th:action="@{/login}" class="form-stack">
+                <sl:field for="username">
+                    <sl:field-label>Email</sl:field-label>
+                    <sl:input type="email" name="username" required autocomplete="email" placeholder="you@example.com"/>
+                </sl:field>
+                <sl:field for="password">
+                    <sl:field-label>Password</sl:field-label>
+                    <sl:input type="password" name="password" required autocomplete="current-password"/>
+                </sl:field>
+                <sl:button type="submit">
+                    <sl:slot name="icon-start"><sl:icon name="log-in"/></sl:slot>
+                    Sign in
+                </sl:button>
+            </form>
+        </sl:card-content>
+    </sl:card>
 </div>
-
 </body>
 </html>

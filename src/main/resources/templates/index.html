@@ -1,51 +1,44 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      layout:decorate="~{public-layout}">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/public :: layout('Welcome', ~{::#page-content})}">
 <body>
-<div layout:fragment="content">
-    <section class="rounded-2xl bg-brand-500 px-6 py-12 text-center text-white sm:px-12 sm:py-16" aria-labelledby="jam-title">
-        <h1 id="jam-title" class="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">Java Annotated Monthly</h1>
-        <p class="mx-auto mt-6 text-xl leading-relaxed text-white/80">
-            Discover and curate Java/JVM content for your monthly newsletter.
-        </p>
-        <div class="mt-8" sec:authorize="isAnonymous()">
-            <a th:href="@{/login}"
-               class="inline-flex items-center rounded-lg bg-white px-5 py-3 text-sm font-medium text-brand-500 shadow-sm transition hover:bg-brand-50">
-                <i class="fas fa-sign-in-alt mr-2" aria-hidden="true"></i> Sign in to get started
-            </a>
-        </div>
+<div id="page-content" class="landing">
+    <section class="landing-hero">
+        <h1>Java Annotated Monthly</h1>
+        <p>Discover and curate Java/JVM content for your monthly newsletter.</p>
+        <sl:button th:unless="${#slUser.signedIn}" as="a" th:href="@{/login}" size="lg">
+            <sl:slot name="icon-start"><sl:icon name="log-in"/></sl:slot>
+            Sign in to get started
+        </sl:button>
+        <sl:button th:if="${#slUser.signedIn}" as="a" th:href="@{/home}" size="lg">
+            <sl:slot name="icon-start"><sl:icon name="layout-dashboard"/></sl:slot>
+            Go to dashboard
+        </sl:button>
     </section>
-
-    <section class="mt-12" aria-labelledby="workflow-title">
-        <h2 id="workflow-title" class="text-center text-2xl font-bold text-gray-900">From discovery to your monthly edition</h2>
-        <p class="mt-3 text-center text-gray-600">JAM helps turn Java and JVM content into an organized newsletter.</p>
-        <ol class="mt-6 grid gap-6 md:grid-cols-3">
-            <li class="rounded-2xl border border-gray-200 bg-white p-6">
-                <span class="inline-grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-sm font-semibold text-brand-500">01</span>
-                <h3 class="mt-3 text-xl font-semibold text-gray-800">Discover</h3>
-                <p class="mt-3 leading-relaxed text-gray-600">
-                    Find Java and JVM articles, tutorials, news, and resources to share with the community.
-                </p>
-            </li>
-            <li class="rounded-2xl border border-gray-200 bg-white p-6">
-                <span class="inline-grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-sm font-semibold text-brand-500">02</span>
-                <h3 class="mt-3 text-xl font-semibold text-gray-800">Curate and categorize</h3>
-                <p class="mt-3 leading-relaxed text-gray-600">
-                    Select useful content and organize it by topic so each edition is easy to explore.
-                </p>
-            </li>
-            <li class="rounded-2xl border border-gray-200 bg-white p-6">
-                <span class="inline-grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-sm font-semibold text-brand-500">03</span>
-                <h3 class="mt-3 text-xl font-semibold text-gray-800">Generate a newsletter</h3>
-                <p class="mt-3 leading-relaxed text-gray-600">
-                    Bring the curated content together into a monthly Java Annotated Monthly newsletter.
-                </p>
-            </li>
-        </ol>
+    <section>
+        <div class="landing-features">
+            <sl:card>
+                <sl:card-header>
+                    <span class="feature-icon" aria-hidden="true"><sl:icon name="search"/></span>
+                    <sl:card-title level="3">Discover</sl:card-title>
+                    <sl:card-description>Find Java and JVM articles, tutorials, news, and resources to share with the community.</sl:card-description>
+                </sl:card-header>
+            </sl:card>
+            <sl:card>
+                <sl:card-header>
+                    <span class="feature-icon" aria-hidden="true"><sl:icon name="tags"/></span>
+                    <sl:card-title level="3">Curate and categorize</sl:card-title>
+                    <sl:card-description>Select useful content and organize it by topic so each edition is easy to explore.</sl:card-description>
+                </sl:card-header>
+            </sl:card>
+            <sl:card>
+                <sl:card-header>
+                    <span class="feature-icon" aria-hidden="true"><sl:icon name="newspaper"/></span>
+                    <sl:card-title level="3">Generate a newsletter</sl:card-title>
+                    <sl:card-description>Bring the curated content together into a monthly Java Annotated Monthly newsletter.</sl:card-description>
+                </sl:card-header>
+            </sl:card>
+        </div>
     </section>
 </div>
 </body>
