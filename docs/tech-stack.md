@@ -8,6 +8,4 @@
 * Spring Data JPA
 * PostgreSQL
 * FlywayDb
-* Thymeleaf
-* HTMX
-* Tailwind CSS4
+* Thymeleaf, Shadleaf, HTMX

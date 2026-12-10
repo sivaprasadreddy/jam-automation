@@ -21,13 +21,13 @@
         <htmx.org.version>4.0.2</htmx.org.version>
         <htmx-spring-boot-thymeleaf.version>6.0.1</htmx-spring-boot-thymeleaf.version>
         <shadleaf-spring-boot-starter.version>1.1.0</shadleaf-spring-boot-starter.version>
-        <bootui.version>2.6.0</bootui.version>
+        <bootui.version>2.7.0</bootui.version>
         <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <jacoco.minimum.coverage>40%</jacoco.minimum.coverage>
         <palantir-java-format.version>2.103.0</palantir-java-format.version>
         <spotless.version>3.12.0</spotless.version>
         <archunit.version>1.5.1</archunit.version>
-        <taikai.version>3.0.1</taikai.version>
+        <taikai.version>3.1.0</taikai.version>
         <dockerImageName>sivaprasadreddy/${project.artifactId}</dockerImageName>
     </properties>
     <dependencyManagement>
