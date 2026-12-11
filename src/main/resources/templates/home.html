@@ -11,6 +11,29 @@
     <p class="page-description">
         Welcome back, [[${#slUser.current.name}]].
     </p>
+    <sl:card th:if="${submitResourcesForm}">
+        <sl:card-header>
+            <sl:card-title level="2">Submit Resources</sl:card-title>
+            <sl:card-description>Paste one or more resource URLs, optionally with a description for each.</sl:card-description>
+        </sl:card-header>
+        <sl:card-content>
+            <form id="submitResourcesForm" method="post" th:action="@{/resources/submit}"
+                  th:object="${submitResourcesForm}" class="form-stack">
+                <sl:form-errors/>
+                <sl:field th:field="*{text}">
+                    <sl:field-label>Resources</sl:field-label>
+                    <sl:textarea rows="8" maxlength="4000" required
+                                 placeholder="https://example.com/article - A great article about Spring Boot"/>
+                    <sl:field-description>Maximum 4000 characters.</sl:field-description>
+                    <sl:field-error/>
+                </sl:field>
+                <sl:button type="submit">
+                    <sl:slot name="icon-start"><sl:icon name="send"/></sl:slot>
+                    Submit
+                </sl:button>
+            </form>
+        </sl:card-content>
+    </sl:card>
 </div>
 </body>
 </html>
