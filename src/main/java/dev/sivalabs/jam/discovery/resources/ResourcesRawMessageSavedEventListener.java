@@ -9,6 +9,12 @@ import org.springframework.stereotype.Component;
 class ResourcesRawMessageSavedEventListener {
     private static final Logger LOG = LoggerFactory.getLogger(ResourcesRawMessageSavedEventListener.class);
 
+    private final ResourceCandidateService resourceCandidateService;
+
+    ResourcesRawMessageSavedEventListener(ResourceCandidateService resourceCandidateService) {
+        this.resourceCandidateService = resourceCandidateService;
+    }
+
     @ApplicationModuleListener
     public void handle(ResourcesRawMessageSavedEvent event) {
         LOG.info(
@@ -17,5 +23,6 @@ class ResourcesRawMessageSavedEventListener {
                 event.sourceId(),
                 event.sourceType(),
                 event.externalId());
+        resourceCandidateService.processRawMessage(event.rawMessageId());
     }
 }

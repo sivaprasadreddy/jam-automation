@@ -24,4 +24,11 @@ public class AiChatService {
     public String chat(String systemPrompt, String message) {
         return chatClient.prompt().system(systemPrompt).user(message).call().content();
     }
+
+    /**
+     * Calls the chat model and converts the response into the given type using Spring AI structured output.
+     */
+    public <T> T chat(String systemPrompt, String message, Class<T> responseType) {
+        return chatClient.prompt().system(systemPrompt).user(message).call().entity(responseType);
+    }
 }
