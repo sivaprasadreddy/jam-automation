@@ -7,6 +7,7 @@ create table resource_candidates
     url            text      not null,
     resource_type  text      not null,
     notes          text,
+    status         text      not null default 'NEW',
     created_at     timestamp not null default CURRENT_TIMESTAMP,
     updated_at     timestamp,
     version        bigint    not null default 0,

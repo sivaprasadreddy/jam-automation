@@ -74,6 +74,7 @@ class ResourceCandidateService {
         entity.setUrl(resource.url());
         entity.setResourceType(resource.resourceType());
         entity.setNotes(resource.notes());
+        entity.setStatus(ResourceStatus.NEW);
         var saved = resourceCandidateRepository.saveAndFlush(entity);
         LOG.info(
                 "Saved resource candidate id={}, url={}, type={}, rawMessageId={}",

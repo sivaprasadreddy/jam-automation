@@ -33,6 +33,10 @@ class ResourceCandidateEntity extends BaseEntity {
     @Column(name = "notes")
     private String notes;
 
+    @Column(name = "status", nullable = false)
+    @Enumerated(EnumType.STRING)
+    private ResourceStatus status;
+
     public Long getId() {
         return id;
     }
@@ -67,5 +71,13 @@ class ResourceCandidateEntity extends BaseEntity {
 
     public void setNotes(String notes) {
         this.notes = notes;
+    }
+
+    public ResourceStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(ResourceStatus status) {
+        this.status = status;
     }
 }
