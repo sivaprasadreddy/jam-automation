@@ -10,13 +10,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.event.ApplicationEvents;
-import org.springframework.test.context.event.RecordApplicationEvents;
 import org.springframework.test.context.jdbc.Sql;
 import org.springframework.transaction.support.TransactionTemplate;
 
 @Sql("/test-data.sql")
-@RecordApplicationEvents
 class ResourceCandidateServiceTests extends BaseIT {
 
     @Autowired
@@ -24,9 +21,6 @@ class ResourceCandidateServiceTests extends BaseIT {
 
     @Autowired
     JdbcClient jdbcClient;
-
-    @Autowired
-    ApplicationEvents events;
 
     @Autowired
     TransactionTemplate transactionTemplate;
@@ -61,13 +55,6 @@ class ResourceCandidateServiceTests extends BaseIT {
         assertThat(rows.get(1).get("raw_message_id")).isEqualTo(2L);
         assertThat(rows.get(1).get("url")).isEqualTo("https://youtu.be/abc");
         assertThat(rows.get(1).get("resource_type")).isEqualTo("VIDEO");
-
-        var published = events.stream(ResourceCandidateSavedEvent.class).toList();
-        assertThat(published)
-                .extracting(ResourceCandidateSavedEvent::url)
-                .containsExactly("https://spring.io/blog", "https://youtu.be/abc");
-        assertThat(published.get(1).rawMessageId()).isEqualTo(2L);
-        assertThat(published.get(1).resourceType()).isEqualTo(ResourceType.VIDEO);
     }
 
     @Test
@@ -82,7 +69,6 @@ class ResourceCandidateServiceTests extends BaseIT {
                 .query(Long.class)
                 .single();
         assertThat(count).isZero();
-        assertThat(events.stream(ResourceCandidateSavedEvent.class)).isEmpty();
     }
 
     private void insertRawMessage(Long id, String text) {

@@ -81,11 +81,6 @@ class ResourceCandidateService {
                 saved.getUrl(),
                 saved.getResourceType(),
                 rawMessageId);
-
-        var event = new ResourceCandidateSavedEvent(
-                saved.getId(), rawMessageId, saved.getUrl(), saved.getResourceType(), saved.getNotes());
-        eventPublisher.publishEvent(event);
-        LOG.debug("Published {}", event);
         return true;
     }
 

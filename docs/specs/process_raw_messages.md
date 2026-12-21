@@ -14,11 +14,5 @@ In the **ResourcesRawMessageSavedEvent** listener, we will process the submitted
     - url
     - resource_type
     - notes(optional)
-  - Once saved, publish **ResourceCandidateSavedEvent** event with the following information:
-    - resourceCandidateId (primary key of resource_candidates table)
-    - rawMessageId
-    - url
-    - resourceType
-    - notes(optional)
 
 Add logging to know what is happening in the workflow. 

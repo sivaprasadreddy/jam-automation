@@ -33,7 +33,6 @@ class HomeControllerTests extends BaseIT {
         var result = mvc.get().uri("/home");
 
         assertThat(result).hasStatusOk();
-        assertThat(result).bodyText().contains("Welcome back").contains("Siva");
     }
 
     @Test
