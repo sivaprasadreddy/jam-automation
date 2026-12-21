@@ -4,7 +4,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/>
         <!-- lookup parent from repository -->
     </parent>
@@ -15,13 +15,13 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <java.version>25</java.version>
-        <spring-ai.version>2.1.0</spring-ai.version>
+        <spring-ai.version>2.1.1</spring-ai.version>
         <spring-modulith.version>2.2.0</spring-modulith.version>
         <font_awesome.version>7.3.0</font_awesome.version>
         <htmx.org.version>4.0.2</htmx.org.version>
-        <htmx-spring-boot-thymeleaf.version>6.0.1</htmx-spring-boot-thymeleaf.version>
-        <shadleaf-spring-boot-starter.version>1.1.0</shadleaf-spring-boot-starter.version>
-        <bootui.version>2.7.0</bootui.version>
+        <htmx-spring-boot-thymeleaf.version>6.1.1</htmx-spring-boot-thymeleaf.version>
+        <shadleaf-spring-boot-starter.version>1.2.2</shadleaf-spring-boot-starter.version>
+        <bootui.version>2.8.0</bootui.version>
         <jacoco-maven-plugin.version>0.8.16</jacoco-maven-plugin.version>
         <jacoco.minimum.coverage>40%</jacoco.minimum.coverage>
         <palantir-java-format.version>2.103.0</palantir-java-format.version>

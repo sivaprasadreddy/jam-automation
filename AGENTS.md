@@ -27,6 +27,7 @@ This file provides guidance to AI Agents when working with code in this reposito
   Use only the props in the attribute table; `th:<prop>="${...}"` sets one from an expression.
 - Change a component's look with its props (`variant`, `size`, `border`, ...), not with utility classes:
   the library's stylesheet defines none. `class` is appended to the component's own class.
+- For a look no prop gives, redefine the tokens (`--primary`, `--radius`, ...) on `:root` and `.dark`, or write CSS against the styling hooks listed under the component's attribute table (`.button[data-variant='outline']`).
 - A link that looks like a button is `<sl:button as="a" th:href="@{/x}">`. `<sl:button>` renders
   `type="button"`: write `type="submit"` on the one that submits a form.
 - Forms: `th:object` on the `<form>`, `th:field` on `<sl:field>` (its label, control and errors share it),
@@ -42,8 +43,7 @@ This file provides guidance to AI Agents when working with code in this reposito
   colours go on the series parts, number and date formats are names (`format="month-short"`).
 - Rendering fails with a message on a wrong prop value, a missing required prop or a missing accessible
   name: render every page you change (run the tests or load the page) and fix what it reports.
-- With `hx-boost` on `<body>`, every boosted page load sends `HX-Request`: return a fragment only when the
-  request targets one (see the "Application shell" guide, "With htmx").
+- htmx 4: with `hx-boost:inherited="true"` on `<body>`, every boosted page load sends `HX-Request` and `HX-Target: body`: return a fragment only when the request targets one (see the "Application shell" guide, "With htmx").
 - CSS: `standalone` (the default). The application does not compile Tailwind, so utility classes do nothing; style the application's own markup in its own stylesheet.
 - Alpine: `bundled` (the default). Shadleaf loads and starts Alpine.js; never add another Alpine script. Register the application's own `Alpine.data` on `alpine:init`, in a script before the `sl/layout :: assets` fragment.
 
