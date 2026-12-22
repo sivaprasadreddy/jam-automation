@@ -1,0 +1,48 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Resource Candidates', ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item><sl:breadcrumb-page>Resource Candidates</sl:breadcrumb-page></sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack">
+
+    <p class="curation-empty" th:if="${candidates.empty}">No entries on this page.</p>
+    <table class="curation-entry" th:each="candidate : ${candidates}" th:with="days=${candidate.ageDays}">
+        <caption>
+            <strong th:with="url=${#strings.toLowerCase(candidate.url)}">
+                <a th:if="${#strings.startsWith(url, 'https://') or #strings.startsWith(url, 'http://')}"
+                   th:href="${candidate.url}" th:text="${candidate.url}" target="_blank" rel="noopener noreferrer"></a>
+                <span th:unless="${#strings.startsWith(url, 'https://') or #strings.startsWith(url, 'http://')}"
+                      th:text="${candidate.url}"></span>
+            </strong>
+            <small>
+                <span>[[${candidate.resourceType}]] · </span>
+                Added [[${#strings.substring(candidate.createdAt.toString(),0,10)}]]
+            </small>
+            <p th:if="${!#strings.isEmpty(candidate.notes)}" th:text="${candidate.notes}"></p>
+        </caption>
+        <thead>
+        <tr>
+            <th scope="col">Status</th>
+            <th scope="col">Category</th>
+            <th scope="col">Relevant</th>
+            <th scope="col">Relevancy Score</th>
+            <th scope="col">Recency</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><span class="entry-status" th:attr="data-status=${candidate.status}"
+                      th:text="${#strings.replace(candidate.status,'_', ' ')}"></span></td>
+            <td th:text="${candidate.category == null ? '—' : candidate.category.displayName()}"></td>
+            <td th:text="${candidate.relevant == null ? '—' : (candidate.relevant ? 'Yes' : 'No')}"></td>
+            <td th:text="${candidate.relevanceScore == null ? '—' : candidate.relevanceScore + '/100'}"></td>
+            <td th:title="${candidate.publishedOn}" th:text="${days == null ? 'Unknown' :
+                (days &lt; 0 ? candidate.publishedOn : (days == 0 ? 'Today' : (days == 1 ? 'Yesterday' : days + ' days ago')))}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments/pagination :: pagination(${page}, ${lastPage})}"></nav>
+</div>
+</body>
+</html>

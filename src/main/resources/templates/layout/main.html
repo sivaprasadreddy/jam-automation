@@ -38,6 +38,18 @@
                             Home
                         </sl:sidebar-menu-button>
                     </sl:sidebar-menu-item>
+                    <sl:sidebar-menu-item th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                        <sl:sidebar-menu-button th:href="@{/admin/resource-candidates}" th:active="${#slNav.current('/admin/resource-candidates')}" tooltip="Resource Candidates">
+                            <sl:slot name="icon-start"><sl:icon name="inbox"/></sl:slot>
+                            Resource Candidates
+                        </sl:sidebar-menu-button>
+                    </sl:sidebar-menu-item>
+                    <sl:sidebar-menu-item th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                        <sl:sidebar-menu-button th:href="@{/admin/resources}" th:active="${#slNav.current('/admin/resources')}" tooltip="Resources">
+                            <sl:slot name="icon-start"><sl:icon name="library"/></sl:slot>
+                            Resources
+                        </sl:sidebar-menu-button>
+                    </sl:sidebar-menu-item>
                 </sl:sidebar-menu>
             </sl:sidebar-group>
         </sl:sidebar-content>

@@ -1,0 +1,13 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="pagination(page, lastPage)" aria-label="Pagination">
+    <form method="get" class="curation-pagination">
+        <button type="submit" name="page" value="1" th:disabled="${page == 1}">First</button>
+        <button type="submit" name="page" th:value="${page - 1}" th:disabled="${page == 1}">Previous</button>
+        <span>Page [[${page}]] of [[${lastPage}]]</span>
+        <button type="submit" name="page" th:value="${page + 1}" th:disabled="${page == lastPage}">Next</button>
+        <button type="submit" name="page" th:value="${lastPage}" th:disabled="${page == lastPage}">Last</button>
+    </form>
+</nav>
+</body>
+</html>

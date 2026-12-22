@@ -1,3 +1,4 @@
+DELETE FROM resources;
 DELETE FROM resource_candidates;
 DELETE FROM raw_messages;
 DELETE FROM users;

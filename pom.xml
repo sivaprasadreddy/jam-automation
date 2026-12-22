@@ -27,8 +27,9 @@
         <palantir-java-format.version>2.103.0</palantir-java-format.version>
         <spotless.version>3.12.0</spotless.version>
         <archunit.version>1.5.1</archunit.version>
-        <taikai.version>3.1.0</taikai.version>
+        <taikai.version>3.2.0</taikai.version>
         <dockerImageName>sivaprasadreddy/${project.artifactId}</dockerImageName>
+        <jsoup.version>1.24.1</jsoup.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -140,11 +141,16 @@
             <version>${htmx.org.version}</version>
         </dependency>
         <dependency>
+            <groupId>org.jsoup</groupId>
+            <artifactId>jsoup</artifactId>
+            <version>${jsoup.version}</version>
+        </dependency>
+        <!-- Dev dependencies -->
+        <dependency>
             <groupId>com.julien-dubois.bootui</groupId>
             <artifactId>bootui-spring-boot-starter</artifactId>
             <version>${bootui.version}</version>
         </dependency>
-        <!-- Dev dependencies -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>

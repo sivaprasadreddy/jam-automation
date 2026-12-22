@@ -1,0 +1,47 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Resources', ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item><sl:breadcrumb-page>Resources</sl:breadcrumb-page></sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack">
+
+    <p class="curation-empty" th:if="${resources.empty}">No entries on this page.</p>
+    <table class="curation-entry" th:each="resource : ${resources}" th:with="days=${resource.ageDays}">
+        <caption>
+            <strong th:with="url=${#strings.toLowerCase(resource.url)}">
+                <a th:if="${#strings.startsWith(url, 'https://') or #strings.startsWith(url, 'http://')}"
+                   th:href="${resource.url}" th:text="${resource.url}" target="_blank" rel="noopener noreferrer"></a>
+                <span th:unless="${#strings.startsWith(url, 'https://') or #strings.startsWith(url, 'http://')}"
+                      th:text="${resource.url}"></span>
+            </strong>
+            <small>
+                Added [[${#strings.substring(resource.createdAt.toString(),0,10)}]]
+            </small>
+            <p th:if="${!#strings.isEmpty(resource.notes)}" th:text="${resource.notes}"></p>
+        </caption>
+        <thead>
+        <tr>
+            <th scope="col">Status</th>
+            <th scope="col">Category</th>
+            <th scope="col">Relevant</th>
+            <th scope="col">Relevancy Score</th>
+            <th scope="col">Recency</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><span class="entry-status" th:attr="data-status=${resource.status}"
+                      th:text="${#strings.replace(resource.status,'_', ' ')}"></span></td>
+            <td th:text="${resource.category == null ? '—' : resource.category.displayName()}"></td>
+            <td th:text="${resource.relevant == null ? '—' : (resource.relevant ? 'Yes' : 'No')}"></td>
+            <td th:text="${resource.relevanceScore == null ? '—' : resource.relevanceScore + '/100'}"></td>
+            <td th:title="${resource.publishedOn}" th:text="${days == null ? 'Unknown' :
+                (days &lt; 0 ? resource.publishedOn : (days == 0 ? 'Today' : (days == 1 ? 'Yesterday' : days + ' days ago')))}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <nav th:replace="~{fragments/pagination :: pagination(${page}, ${lastPage})}"></nav>
+</div>
+</body>
+</html>

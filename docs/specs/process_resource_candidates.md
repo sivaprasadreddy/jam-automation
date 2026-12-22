@@ -1,0 +1,26 @@
+# Process Resource Candidates
+
+- Implement a Scheduled job to fetch resource candidates with status = 'NEW' from the database and process them.
+- For each resource candidate, perform the following steps:
+  - Depending on the type(ARTICLE, VIDEO, OTHER) of resource candidate, fetch the content by the URL
+  - Store the relevant page content in the database as resource_content
+  - Update the status of the resource candidate to 'PROCESSED'
+  - Using Spring AI, analyse the page content to extract relevant information:
+     - Category (JAVA_NEWS, JAVA_TUTORIALS_AND_TIPS, KOTLIN_CORNER, AI, LANGUAGES_FRAMEWORKS_LIBRARIES_AND_TECHNOLOGIES, CONFERENCES_AND_EVENTS, CULTURE_AND_COMMUNITY)
+     - relevant to Java/JVM/AI ecosystem
+     - relevanceScore (from 0 to 100)
+     - publishedOn
+  - Save the extracted information in the database
+  - Update the status of the resource candidate to 'EVALUATED'
+  - If there is any failure during the analysis, update the status of the resource candidate to 'EVALUATION_FAILED'
+  - If a resource is successfully evaluated, and it is relevant to Java/JVM/AI ecosystem with a relevanceScore > 75, save it in a database table 'resources' with the relevant information:
+    - id
+    - resource_candidate_id
+    - url
+    - notes
+    - category
+    - status (PENDING, PUBLISHED)
+- Add "Resource Candidates" menu item to the admin dashboard showing all the resource_candidates using pagination in reverse chronological order of their creation date.
+- Add "Resources" menu item to the admin dashboard showing all the resources using pagination in reverse chronological order of their creation date.
+- Place all this curation logic in 'dev.sivalabs.jam.curation' package
+- Add logging to know what is happening in the workflow.
