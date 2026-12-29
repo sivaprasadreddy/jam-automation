@@ -1,3 +1,5 @@
+DELETE FROM newsletter_resources;
+DELETE FROM newsletters;
 DELETE FROM resources;
 DELETE FROM jam_editions;
 DELETE FROM resource_candidates;

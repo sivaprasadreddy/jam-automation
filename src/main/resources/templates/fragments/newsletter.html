@@ -1,0 +1,24 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl">
+<body>
+<th:block th:fragment="changesWarning(changes)">
+    <sl:alert variant="warning" th:unless="${changes.isEmpty()}">
+        <sl:icon name="triangle-alert"/>
+        <sl:alert-title>Resources have changed since this draft was generated</sl:alert-title>
+        <sl:alert-description>
+            <div th:replace="~{:: changesList(${changes})}"></div>
+        </sl:alert-description>
+    </sl:alert>
+</th:block>
+
+<div class="resource-changes" th:fragment="changesList(changes)">
+    <th:block th:unless="${changes.added.isEmpty()}">
+        <p>Added:</p>
+        <ul><li th:each="url : ${changes.added}" th:text="${url}"></li></ul>
+    </th:block>
+    <th:block th:unless="${changes.removed.isEmpty()}">
+        <p>Removed:</p>
+        <ul><li th:each="url : ${changes.removed}" th:text="${url}"></li></ul>
+    </th:block>
+</div>
+</body>
+</html>

@@ -45,8 +45,8 @@ class EditionService {
     }
 
     @Transactional(readOnly = true)
-    public List<Edition> getAllEditions() {
-        return editions.findAllNewestFirst();
+    public List<Edition> getUnpublishedEditions() {
+        return editions.findUnpublishedNewestFirst();
     }
 
     @Transactional(readOnly = true)
@@ -66,6 +66,7 @@ class EditionService {
     /** Adds the resources that are still available and counts the others as skipped. */
     @Transactional
     public AddResourcesResult addResources(long editionId, Collection<Long> resourceIds) {
+        editions.lockUnpublished(editionId);
         var edition = findEdition(editionId);
         var ids = Set.copyOf(resourceIds);
         int added = resources.addToEdition(editionId, ids);
@@ -77,6 +78,7 @@ class EditionService {
     /** Returns false if the resource is not in that edition. */
     @Transactional
     public boolean removeResource(long editionId, long resourceId) {
+        editions.lockUnpublished(editionId);
         boolean removed = resources.removeFromEdition(editionId, resourceId);
         LOG.info("Remove resource {} from JAM edition {}: removed={}", resourceId, editionId, removed);
         return removed;

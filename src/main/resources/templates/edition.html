@@ -7,18 +7,33 @@
     <sl:breadcrumb-item><sl:breadcrumb-page th:text="${edition.title()}"></sl:breadcrumb-page></sl:breadcrumb-item>
 </th:block>
 <div id="page-content" class="stack">
-    <p><span class="entry-status" th:text="${edition.status}"></span></p>
+    <p><span class="entry-status" th:attr="data-status=${edition.status}" th:text="${edition.status}"></span></p>
+    <div class="edition-toolbar" th:if="${edition.published}">
+        <sl:button as="a" th:href="@{/admin/editions/{id}/newsletter(id=${edition.id})}">View Newsletter</sl:button>
+    </div>
+    <div class="edition-toolbar" th:if="${!edition.published and details != null}">
+        <sl:button as="a" th:href="@{/admin/editions/{id}/draft(id=${edition.id})}">Edit Draft</sl:button>
+        <sl:button as="a" variant="outline" th:href="@{/admin/editions/{id}/draft/preview(id=${edition.id})}">Preview</sl:button>
+    </div>
+    <form method="post" data-busy-label="Generating draft…" th:action="@{/admin/editions/{id}/draft/generate(id=${edition.id})}"
+          th:if="${details == null and !resourcesByCategory.isEmpty()}">
+        <sl:button type="submit">Generate Draft</sl:button>
+    </form>
+    <th:block th:if="${!edition.published and details != null}">
+        <div th:replace="~{fragments/newsletter :: changesWarning(${details.changes})}"></div>
+    </th:block>
     <p class="curation-empty" th:if="${resourcesByCategory.isEmpty()}">This edition has no resources yet.</p>
     <section class="edition-category" th:each="group : ${resourcesByCategory}">
         <h2 th:text="${group.key.displayName()}"></h2>
         <div class="resource-row" th:each="resource : ${group.value}">
             <table th:replace="~{fragments/resource-entry :: resourceEntry(${resource})}"></table>
-            <form method="post"
+            <form method="post" th:unless="${edition.published}"
                   th:action="@{/admin/editions/{id}/resources/{resourceId}/remove(id=${edition.id},resourceId=${resource.id})}">
                 <sl:button type="submit" variant="outline" size="sm" th:aria-label="|Remove ${resource.url}|">Remove</sl:button>
             </form>
         </div>
     </section>
+    <script th:src="@{/js/busy-form.js}"></script>
 </div>
 </body>
 </html>

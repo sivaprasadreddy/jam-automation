@@ -1,10 +1,12 @@
 package dev.sivalabs.jam.publishing;
 
+import dev.sivalabs.jam.shared.ResourceNotFoundException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository
@@ -44,8 +46,8 @@ class EditionRepository {
     }
 
     @Transactional(readOnly = true)
-    public List<Edition> findAllNewestFirst() {
-        return db.sql(SELECT_EDITIONS + "order by e.edition_month desc")
+    public List<Edition> findUnpublishedNewestFirst() {
+        return db.sql(SELECT_EDITIONS + "where e.status='DRAFT' order by e.edition_month desc")
                 .query(Edition.class)
                 .list();
     }
@@ -56,5 +58,28 @@ class EditionRepository {
                 .param(id)
                 .query(Edition.class)
                 .optional();
+    }
+
+    /**
+     * Locks the edition until the transaction ends, so that changes to its resources and newsletter wait for each other.
+     * Fails if the edition does not exist or is published, because a published edition cannot change.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void lockUnpublished(long id) {
+        var status = db.sql("select status from jam_editions where id=? for update")
+                .param(id)
+                .query(String.class)
+                .optional()
+                .orElseThrow(() -> new ResourceNotFoundException("JAM Edition not found with id: " + id));
+        if (status.equals("PUBLISHED")) {
+            throw new EditionActionException("This edition is already published and cannot be changed");
+        }
+    }
+
+    @Transactional
+    public void markPublished(long id) {
+        db.sql("update jam_editions set status='PUBLISHED' where id=?")
+                .param(id)
+                .update();
     }
 }

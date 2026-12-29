@@ -1,0 +1,51 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout(${details.edition.published ? 'Newsletter' : 'Newsletter Preview'}, ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item><sl:breadcrumb-link th:href="@{/admin/editions}">JAM Editions</sl:breadcrumb-link></sl:breadcrumb-item>
+    <sl:breadcrumb-separator/>
+    <sl:breadcrumb-item><sl:breadcrumb-link th:href="@{/admin/editions/{id}(id=${details.edition.id})}" th:text="${details.edition.title()}"></sl:breadcrumb-link></sl:breadcrumb-item>
+    <sl:breadcrumb-separator/>
+    <sl:breadcrumb-item><sl:breadcrumb-page th:text="${details.edition.published ? 'Newsletter' : 'Preview'}"></sl:breadcrumb-page></sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack" th:with="edition=${details.edition}">
+    <div class="edition-toolbar" th:if="${edition.published}">
+        <sl:button as="a" variant="outline" th:href="@{/admin/editions/{id}/newsletter/download(id=${edition.id})}">
+            <sl:slot name="icon-start"><sl:icon name="download"/></sl:slot>
+            Download Markdown
+        </sl:button>
+    </div>
+    <th:block th:unless="${edition.published}">
+        <div class="edition-toolbar">
+            <sl:button as="a" variant="outline" th:href="@{/admin/editions/{id}/draft(id=${edition.id})}">Edit Draft</sl:button>
+            <sl:button commandfor="publish-edition" command="show-modal"
+                       th:unless="${details.resourceIds.isEmpty()}">Publish</sl:button>
+        </div>
+        <div th:replace="~{fragments/newsletter :: changesWarning(${details.changes})}"></div>
+        <form method="post" th:action="@{/admin/editions/{id}/publish(id=${edition.id})}"
+              th:unless="${details.resourceIds.isEmpty()}">
+            <input type="hidden" name="version" th:value="${details.newsletter.version}">
+            <input type="hidden" name="resourceIds" th:value="${#strings.listJoin(details.resourceIds, ',')}">
+            <sl:alert-dialog id="publish-edition">
+                <sl:alert-dialog-header>
+                    <sl:alert-dialog-title>Publish this newsletter?</sl:alert-dialog-title>
+                    <sl:alert-dialog-description>
+                        Publishing is final. The text and the resources cannot be changed afterwards.
+                    </sl:alert-dialog-description>
+                </sl:alert-dialog-header>
+                <div th:unless="${details.changes.isEmpty()}">
+                    <p><strong>The draft is out of date. Resources have changed since it was generated.</strong></p>
+                    <div th:replace="~{fragments/newsletter :: changesList(${details.changes})}"></div>
+                </div>
+                <sl:alert-dialog-footer>
+                    <sl:alert-dialog-cancel/>
+                    <sl:button type="submit">Publish</sl:button>
+                </sl:alert-dialog-footer>
+            </sl:alert-dialog>
+        </form>
+    </th:block>
+    <!--/* Safe to show unescaped: NewsletterMarkdown escapes raw HTML and removes unsafe links. */-->
+    <article class="newsletter" th:utext="${newsletterHtml}"></article>
+</div>
+</body>
+</html>

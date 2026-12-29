@@ -48,6 +48,31 @@ class ResourceRepository {
                 .list();
     }
 
+    @Transactional(readOnly = true)
+    public List<Long> findIdsByEdition(long editionId) {
+        return db.sql("select id from resources where edition_id=? order by id")
+                .param(editionId)
+                .query(Long.class)
+                .list();
+    }
+
+    /** Finds the resources of an edition with the page content that was fetched for them. */
+    @Transactional(readOnly = true)
+    public List<NewsletterSource> findNewsletterSources(long editionId) {
+        return db.sql("""
+            select r.id,r.url,r.notes,r.category,c.resource_content as page_content
+            from resources r join resource_candidates c on c.id=r.resource_candidate_id
+            where r.edition_id=? order by r.created_at desc,r.id desc
+            """).param(editionId).query(NewsletterSource.class).list();
+    }
+
+    @Transactional
+    public void markPublished(long editionId) {
+        db.sql("update resources set status='PUBLISHED' where edition_id=?")
+                .param(editionId)
+                .update();
+    }
+
     /**
      * Adds the resources that are not in an edition yet and returns how many there were.
      * Rows are locked in id order, so that overlapping requests wait for each other instead of deadlocking.

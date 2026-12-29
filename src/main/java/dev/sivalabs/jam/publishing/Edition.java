@@ -2,6 +2,7 @@ package dev.sivalabs.jam.publishing;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
@@ -11,5 +12,13 @@ record Edition(long id, LocalDate editionMonth, String status, long resourceCoun
 
     public String title() {
         return "Java Annotated Monthly – " + MONTH_AND_YEAR.format(editionMonth);
+    }
+
+    public String fileName() {
+        return "java-annotated-monthly-" + YearMonth.from(editionMonth) + ".md";
+    }
+
+    public boolean isPublished() {
+        return "PUBLISHED".equals(status);
     }
 }

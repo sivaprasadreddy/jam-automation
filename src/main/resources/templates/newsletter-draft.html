@@ -1,0 +1,54 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Edit Newsletter Draft', ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item><sl:breadcrumb-link th:href="@{/admin/editions}">JAM Editions</sl:breadcrumb-link></sl:breadcrumb-item>
+    <sl:breadcrumb-separator/>
+    <sl:breadcrumb-item><sl:breadcrumb-link th:href="@{/admin/editions/{id}(id=${details.edition.id})}" th:text="${details.edition.title()}"></sl:breadcrumb-link></sl:breadcrumb-item>
+    <sl:breadcrumb-separator/>
+    <sl:breadcrumb-item><sl:breadcrumb-page>Draft</sl:breadcrumb-page></sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack" th:with="edition=${details.edition}">
+    <div class="edition-toolbar" th:if="${edition.published}">
+        <sl:button as="a" variant="outline" target="_blank" th:href="@{/admin/editions/{id}/newsletter(id=${edition.id})}">View Published Newsletter</sl:button>
+    </div>
+    <th:block th:unless="${edition.published}">
+        <div class="edition-toolbar">
+            <sl:button as="a" variant="outline" target="_blank" th:href="@{/admin/editions/{id}/draft/preview(id=${edition.id})}">Preview Saved Draft</sl:button>
+            <sl:button as="a" variant="outline" target="_blank" th:href="@{/admin/editions/{id}/draft(id=${edition.id})}"
+                       th:if="${draftForm.version != details.newsletter.version}">Open Current Draft</sl:button>
+            <sl:button variant="outline" commandfor="regenerate-draft" command="show-modal"
+                       th:unless="${details.resourceIds.isEmpty()}">Regenerate</sl:button>
+        </div>
+        <div th:replace="~{fragments/newsletter :: changesWarning(${details.changes})}"></div>
+    </th:block>
+    <form method="post" th:action="@{/admin/editions/{id}/draft(id=${edition.id})}" th:object="${draftForm}" class="form-stack">
+        <input type="hidden" name="version" th:value="${draftForm.version}">
+        <sl:form-errors/>
+        <sl:field th:field="*{content}">
+            <sl:field-label>Newsletter text (Markdown)</sl:field-label>
+            <sl:textarea class="newsletter-editor" rows="24" required/>
+            <sl:field-error/>
+        </sl:field>
+        <div th:unless="${edition.published}"><sl:button type="submit">Save Draft</sl:button></div>
+    </form>
+    <form method="post" data-busy-label="Generating draft…" th:action="@{/admin/editions/{id}/draft/generate(id=${edition.id})}"
+          th:unless="${edition.published or details.resourceIds.isEmpty()}">
+        <input type="hidden" name="version" th:value="${draftForm.version}">
+        <sl:alert-dialog id="regenerate-draft">
+            <sl:alert-dialog-header>
+                <sl:alert-dialog-title>Regenerate the draft?</sl:alert-dialog-title>
+                <sl:alert-dialog-description>
+                    The whole draft, including your manual edits, will be replaced. This cannot be undone.
+                </sl:alert-dialog-description>
+            </sl:alert-dialog-header>
+            <sl:alert-dialog-footer>
+                <sl:alert-dialog-cancel/>
+                <sl:button type="submit" variant="destructive">Regenerate</sl:button>
+            </sl:alert-dialog-footer>
+        </sl:alert-dialog>
+    </form>
+    <script th:src="@{/js/busy-form.js}"></script>
+</div>
+</body>
+</html>

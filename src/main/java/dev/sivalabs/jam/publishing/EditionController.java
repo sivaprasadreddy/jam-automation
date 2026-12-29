@@ -20,9 +20,11 @@ class EditionController {
     private static final String ERROR = "errorMessage";
 
     private final EditionService editionService;
+    private final NewsletterService newsletterService;
 
-    EditionController(EditionService editionService) {
+    EditionController(EditionService editionService, NewsletterService newsletterService) {
         this.editionService = editionService;
+        this.newsletterService = newsletterService;
     }
 
     @GetMapping("/admin/editions")
@@ -61,6 +63,7 @@ class EditionController {
         var details = editionService.getEdition(id);
         model.addAttribute("edition", details.edition());
         model.addAttribute("resourcesByCategory", details.resourcesByCategory());
+        model.addAttribute("details", newsletterService.find(id).orElse(null));
         return "edition";
     }
 
@@ -68,7 +71,7 @@ class EditionController {
     String resources(@RequestParam(defaultValue = "1") long page, Model model) {
         var result = editionService.getAvailableResources(page);
         model.addAttribute("resources", result.data());
-        model.addAttribute("editions", editionService.getAllEditions());
+        model.addAttribute("editions", editionService.getUnpublishedEditions());
         Paging.addToModel(model, result);
         return "resources";
     }
@@ -88,6 +91,8 @@ class EditionController {
             try {
                 var result = editionService.addResources(editionId, resourceIds);
                 redirectAttributes.addFlashAttribute(result.added() > 0 ? SUCCESS : ERROR, message(result));
+            } catch (EditionActionException e) {
+                redirectAttributes.addFlashAttribute(ERROR, e.getMessage());
             } catch (ResourceNotFoundException e) {
                 redirectAttributes.addFlashAttribute(ERROR, "The selected JAM Edition does not exist");
             }
@@ -97,10 +102,14 @@ class EditionController {
 
     @PostMapping("/admin/editions/{id}/resources/{resourceId}/remove")
     String removeResource(@PathVariable long id, @PathVariable long resourceId, RedirectAttributes redirectAttributes) {
-        if (editionService.removeResource(id, resourceId)) {
-            redirectAttributes.addFlashAttribute(SUCCESS, "Resource removed from this edition");
-        } else {
-            redirectAttributes.addFlashAttribute(ERROR, "The resource is no longer in this edition");
+        try {
+            if (editionService.removeResource(id, resourceId)) {
+                redirectAttributes.addFlashAttribute(SUCCESS, "Resource removed from this edition");
+            } else {
+                redirectAttributes.addFlashAttribute(ERROR, "The resource is no longer in this edition");
+            }
+        } catch (EditionActionException e) {
+            redirectAttributes.addFlashAttribute(ERROR, e.getMessage());
         }
         return "redirect:/admin/editions/" + id;
     }
