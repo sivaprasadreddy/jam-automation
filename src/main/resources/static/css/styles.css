@@ -124,3 +124,14 @@
     .curation-pagination span { order: -1; width: 100%; text-align: center; }
     .curation-pagination button { padding-inline: .5rem; }
 }
+
+/* JAM Editions */
+.edition-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block-end: 1rem; }
+.edition-hint { margin-block-end: 1rem; }
+.edition-hint a, .edition-link { text-decoration: underline; text-underline-offset: .2em; }
+.edition-category { margin-block-start: 1.5rem; }
+.edition-category > h2 { margin-block-end: .75rem; font-size: 1.125rem; font-weight: 600; }
+.resource-row { display: flex; align-items: flex-start; gap: .75rem; }
+.resource-row + .resource-row { margin-block-start: 1.5rem; }
+.resource-row > .curation-entry { flex: 1; min-width: 0; }
+.resource-row > .checkbox-wrapper { margin-block-start: 1rem; }

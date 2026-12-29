@@ -50,6 +50,12 @@
                             Resources
                         </sl:sidebar-menu-button>
                     </sl:sidebar-menu-item>
+                    <sl:sidebar-menu-item th:if="${#authorization.expression('hasRole(''ADMIN'')')}">
+                        <sl:sidebar-menu-button th:href="@{/admin/editions}" th:active="${#slNav.current('/admin/editions')}" tooltip="JAM Editions">
+                            <sl:slot name="icon-start"><sl:icon name="newspaper"/></sl:slot>
+                            JAM Editions
+                        </sl:sidebar-menu-button>
+                    </sl:sidebar-menu-item>
                 </sl:sidebar-menu>
             </sl:sidebar-group>
         </sl:sidebar-content>

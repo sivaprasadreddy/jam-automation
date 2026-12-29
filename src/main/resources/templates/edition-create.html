@@ -1,0 +1,34 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('Create JAM Edition', ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item><sl:breadcrumb-link th:href="@{/admin/editions}">JAM Editions</sl:breadcrumb-link></sl:breadcrumb-item>
+    <sl:breadcrumb-separator/>
+    <sl:breadcrumb-item><sl:breadcrumb-page>Create</sl:breadcrumb-page></sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack">
+    <sl:card>
+        <sl:card-content>
+            <form method="post" th:action="@{/admin/editions}" th:object="${createEditionForm}" class="form-stack">
+                <sl:form-errors/>
+                <sl:field th:field="*{month}">
+                    <sl:field-label>Month</sl:field-label>
+                    <sl:native-select required>
+                        <option value="">Select a month</option>
+                        <option th:each="month : ${T(java.time.Month).values()}" th:value="${month.value}"
+                                th:text="${#strings.capitalize(#strings.toLowerCase(month.name()))}"></option>
+                    </sl:native-select>
+                    <sl:field-error/>
+                </sl:field>
+                <sl:field th:field="*{year}">
+                    <sl:field-label>Year</sl:field-label>
+                    <sl:input type="number" min="1000" max="9999" required/>
+                    <sl:field-error/>
+                </sl:field>
+                <sl:button type="submit">Create</sl:button>
+            </form>
+        </sl:card-content>
+    </sl:card>
+</div>
+</body>
+</html>

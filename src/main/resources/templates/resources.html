@@ -7,41 +7,29 @@
 <div id="page-content" class="stack">
 
     <p class="curation-empty" th:if="${resources.empty}">No entries on this page.</p>
-    <table class="curation-entry" th:each="resource : ${resources}" th:with="days=${resource.ageDays}">
-        <caption>
-            <strong th:with="url=${#strings.toLowerCase(resource.url)}">
-                <a th:if="${#strings.startsWith(url, 'https://') or #strings.startsWith(url, 'http://')}"
-                   th:href="${resource.url}" th:text="${resource.url}" target="_blank" rel="noopener noreferrer"></a>
-                <span th:unless="${#strings.startsWith(url, 'https://') or #strings.startsWith(url, 'http://')}"
-                      th:text="${resource.url}"></span>
-            </strong>
-            <small>
-                Added [[${#strings.substring(resource.createdAt.toString(),0,10)}]]
-            </small>
-            <p th:if="${!#strings.isEmpty(resource.notes)}" th:text="${resource.notes}"></p>
-        </caption>
-        <thead>
-        <tr>
-            <th scope="col">Status</th>
-            <th scope="col">Category</th>
-            <th scope="col">Relevant</th>
-            <th scope="col">Relevancy Score</th>
-            <th scope="col">Recency</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td><span class="entry-status" th:attr="data-status=${resource.status}"
-                      th:text="${#strings.replace(resource.status,'_', ' ')}"></span></td>
-            <td th:text="${resource.category == null ? '—' : resource.category.displayName()}"></td>
-            <td th:text="${resource.relevant == null ? '—' : (resource.relevant ? 'Yes' : 'No')}"></td>
-            <td th:text="${resource.relevanceScore == null ? '—' : resource.relevanceScore + '/100'}"></td>
-            <td th:title="${resource.publishedOn}" th:text="${days == null ? 'Unknown' :
-                (days &lt; 0 ? resource.publishedOn : (days == 0 ? 'Today' : (days == 1 ? 'Yesterday' : days + ' days ago')))}"></td>
-        </tr>
-        </tbody>
-    </table>
+    <p class="edition-hint" th:if="${editions.empty}">
+        There are no JAM Editions to add resources to.
+        <a th:href="@{/admin/editions/new}">Create a JAM Edition</a>
+    </p>
+    <form id="add-to-edition" method="post" th:action="@{/admin/resources/add-to-edition}"
+          th:unless="${resources.empty}">
+        <input type="hidden" name="page" th:value="${page}">
+        <div class="edition-toolbar" th:unless="${editions.empty}">
+            <sl:label><sl:checkbox id="select-all"/>Select All</sl:label>
+            <sl:native-select name="editionId" aria-label="JAM Edition" required>
+                <option value="">Select a JAM Edition</option>
+                <option th:each="edition : ${editions}" th:value="${edition.id}" th:text="${edition.title()}"></option>
+            </sl:native-select>
+            <sl:button type="submit">Add to Edition</sl:button>
+        </div>
+        <div class="resource-row" th:each="resource : ${resources}">
+            <sl:checkbox name="resourceIds" th:value="${resource.id}" th:aria-label="|Select ${resource.url}|"
+                         th:unless="${editions.empty}"/>
+            <table th:replace="~{fragments/resource-entry :: resourceEntry(${resource})}"></table>
+        </div>
+    </form>
     <nav th:replace="~{fragments/pagination :: pagination(${page}, ${lastPage})}"></nav>
+    <script th:src="@{/js/select-all.js}"></script>
 </div>
 </body>
 </html>

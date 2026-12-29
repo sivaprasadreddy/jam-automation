@@ -1,4 +1,5 @@
 DELETE FROM resources;
+DELETE FROM jam_editions;
 DELETE FROM resource_candidates;
 DELETE FROM raw_messages;
 DELETE FROM users;

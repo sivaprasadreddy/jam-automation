@@ -1,0 +1,36 @@
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sl="https://shadleaf.dev/sl"
+      th:replace="~{layout/main :: layout('JAM Editions', ~{::breadcrumb}, ~{::#page-content})}">
+<body>
+<th:block th:ref="breadcrumb">
+    <sl:breadcrumb-item><sl:breadcrumb-page>JAM Editions</sl:breadcrumb-page></sl:breadcrumb-item>
+</th:block>
+<div id="page-content" class="stack">
+    <div class="edition-toolbar">
+        <sl:button as="a" th:href="@{/admin/editions/new}">
+            <sl:slot name="icon-start"><sl:icon name="plus"/></sl:slot>
+            Create JAM Edition
+        </sl:button>
+    </div>
+    <p class="curation-empty" th:if="${editions.empty}">No JAM Editions yet.</p>
+    <sl:table th:unless="${editions.empty}">
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Resources</th>
+            <th scope="col">Created</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="edition : ${editions}">
+            <td><a class="edition-link" th:href="@{/admin/editions/{id}(id=${edition.id})}" th:text="${edition.title()}"></a></td>
+            <td><span class="entry-status" th:text="${edition.status}"></span></td>
+            <td th:text="${edition.resourceCount}"></td>
+            <td th:text="${#temporals.format(edition.createdAt, 'yyyy-MM-dd')}"></td>
+        </tr>
+        </tbody>
+    </sl:table>
+    <nav th:replace="~{fragments/pagination :: pagination(${page}, ${lastPage})}"></nav>
+</div>
+</body>
+</html>

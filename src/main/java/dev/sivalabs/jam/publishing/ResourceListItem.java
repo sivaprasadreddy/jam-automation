@@ -1,9 +1,11 @@
-package dev.sivalabs.jam.curation;
+package dev.sivalabs.jam.publishing;
 
+import dev.sivalabs.jam.curation.Category;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 record ResourceListItem(
+        long id,
         String url,
         String notes,
         String status,

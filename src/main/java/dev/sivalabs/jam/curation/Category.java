@@ -1,6 +1,6 @@
 package dev.sivalabs.jam.curation;
 
-enum Category {
+public enum Category {
     JAVA_NEWS("Java news"),
     JAVA_TUTORIALS_AND_TIPS("Java tutorials and tips"),
     KOTLIN_CORNER("Kotlin corner"),
